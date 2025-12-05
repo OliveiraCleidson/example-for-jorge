@@ -1,0 +1,45 @@
+namePrefix: core-
+
+labels:
+  - pairs:
+      app.kubernetes.io/name: core-service
+      app.kubernetes.io/version: "0.0.13"
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/part-of: "core-system"
+      app.kubernetes.io/customer: "libber"
+    includeSelectors: false
+    includeTemplates: false
+
+replacements:
+  - source:
+      kind: Deployment
+      name: api-deployment
+    targets:
+      - select:
+          kind: HorizontalPodAutoscaler
+          name: api-hpa
+        fieldPaths:
+          - spec.scaleTargetRef.name
+
+patches:
+  - path: core-config-envs-patch.yaml 
+    target:
+      kind: Deployment
+      name: api-deployment
+  - path: core-config-envs-patch.yaml
+    target:
+      kind: Deployment
+      name: worker-deployment
+  - path: core-config-envs-patch.yaml
+    target:
+      kind: Deployment
+      name: job-deployment
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - worker.yaml
+  - job.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - config.yaml

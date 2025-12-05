@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api-ingress
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+  labels:
+    app.kubernetes.io/instance: core-api-ingress
+    app.kubernetes.io/component: ingress
+spec:
+  ingressClassName: traefik
+  # example of how overlay can replace values in base
+  # tls:
+  #   - hosts:
+  #       - api.dev.libber.com.vc
+  #     secretName: core-api-tls-secret
+  # rules:
+  #   - host: will-be-replaced
+  #     http:
+  #       paths:
+  #         - pathType: Prefix
+  #           path: "/"
+  #           backend:
+  #             service:
+  #               name: will-be-replaced
+  #               port:
+  #                 name: http

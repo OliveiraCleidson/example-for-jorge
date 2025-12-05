@@ -1,0 +1,48 @@
+namespace: libber-prod
+resources:
+  - ../../base
+labels:
+  - pairs:
+      app.kubernetes.io/environment: production
+    includeSelectors: false
+    includeTemplates: false
+images:
+  - name: will-be-replaced
+    newName: owlteq/prod-core-api
+    newTag: sha-b156503
+replacements:
+  - source:
+      kind: Service
+      name: service
+    targets:
+      - select:
+          kind: Ingress
+          name: core-api-ingress
+        fieldPaths:
+          - spec.rules.0.http.paths.0.backend.service.name
+  - source:
+      kind: Deployment
+      name: api-deployment
+    targets:
+      - select:
+          kind: HorizontalPodAutoscaler
+          name: core-api-hpa
+        fieldPaths:
+          - spec.scaleTargetRef.name
+patches:
+  - path: deployment-patch.yaml
+    target:
+      kind: Deployment
+      name: api-deployment
+  - path: config-patch.yaml
+    target:
+      kind: ConfigMap
+      name: config
+  - path: ingress-patch.yaml
+    target:
+      kind: Ingress
+      name: api-ingress
+  - path: hpa-patch.yaml
+    target:
+      kind: HorizontalPodAutoscaler
+      name: api-hpa

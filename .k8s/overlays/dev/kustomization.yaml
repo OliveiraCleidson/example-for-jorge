@@ -1,0 +1,49 @@
+namespace: libber-dev
+resources:
+  - ../../base
+labels:
+  - pairs:
+      app.kubernetes.io/environment: dev
+    includeSelectors: false
+    includeTemplates: false
+images:
+  - name: will-be-replaced
+    newName: owlteq/dev-core-api
+    newTag: sha-7bb9edc
+replacements:
+  - source:
+      kind: Service
+      name: service
+    targets:
+      - select:
+          kind: Ingress
+          name: core-api-ingress
+          namespace: libber-dev
+        fieldPaths:
+          - spec.rules.0.http.paths.0.backend.service.name
+  - source:
+      kind: Deployment
+      name: api-deployment
+    targets:
+      - select:
+          kind: HorizontalPodAutoscaler
+          name: core-api-hpa
+        fieldPaths:
+          - spec.scaleTargetRef.name
+patches:
+  - path: deployment-patch.yaml
+    target:
+      kind: Deployment
+      name: api-deployment
+  - path: config-patch.yaml
+    target:
+      kind: ConfigMap
+      name: config
+  - path: ingress-patch.yaml
+    target:
+      kind: Ingress
+      name: api-ingress
+  - path: hpa-patch.yaml
+    target:
+      kind: HorizontalPodAutoscaler
+      name: api-hpa

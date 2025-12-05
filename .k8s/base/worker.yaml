@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-deployment
+  labels:
+    app.kubernetes.io/instance: core-worker
+    app.kubernetes.io/component: backend
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  minReadySeconds: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: core-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: core-worker
+    spec:
+      containers:
+      - name: api
+        image: will-be-replaced
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "10m"
+          limits:
+            memory: "256Mi"
+            cpu: "100m"
+        env:
+          - name: MODE
+            value: worker
+         

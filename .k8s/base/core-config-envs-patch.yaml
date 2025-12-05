@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-deployment
+spec:
+  template:
+    spec:
+      containers:
+      - name: api
+        env:
+          - name: POD_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.name
+        # Variáveis de ambiente vindas do ConfigMap
+          - name: PORT
+            valueFrom:
+              configMapKeyRef:
+                name: core-config
+                key: PORT
+          - name: RABBITMQ_EXCHANGE
+            valueFrom:
+              configMapKeyRef:
+                name: core-config
+                key: RABBITMQ_EXCHANGE
+          - name: RABBITMQ_QUEUE
+            valueFrom:
+              configMapKeyRef:
+                name: core-config
+                key: RABBITMQ_QUEUE
+          - name: TALENTS_WEB_URL
+            valueFrom:
+              configMapKeyRef:
+                name: core-config
+                key: TALENTS_WEB_URL
+          - name: DB_MAX_CONNS
+            valueFrom:
+              configMapKeyRef:
+                name: core-config
+                key: DB_MAX_CONNS
+          - name: KEYCLOAK_GESTOR_REALM
+            valueFrom:
+              configMapKeyRef:
+                name: core-config
+                key: KEYCLOAK_GESTOR_REALM
+          - name: KEYCLOAK_GESTOR_CLIENT_ID
+            valueFrom:
+              configMapKeyRef:
+                name: core-config
+                key: KEYCLOAK_GESTOR_CLIENT_ID
+          - name: KEYCLOAK_GESTOR_URL
+            valueFrom:
+              configMapKeyRef:
+                name: core-config
+                key: KEYCLOAK_GESTOR_URL
+          
+          # Variáveis de ambiente sensíveis vindas de Secrets
+          - name: RABBITMQ_URL
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: RABBITMQ_URL
+          - name: DB_URL
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: DB_URL
+          - name: REDIS_URL
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: REDIS_URL
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: REDIS_PASSWORD
+          - name: UTALK_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: UTALK_TOKEN
+          - name: UTALK_ORGANIZATION
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: UTALK_ORGANIZATION
+          - name: UTALK_FROM_PHONE
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: UTALK_FROM_PHONE
+          - name: KEYCLOAK_GESTOR_CLIENT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: KEYCLOAK_GESTOR_CLIENT_SECRET
+          - name: EVOLUTION_INSTANCE
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: EVOLUTION_INSTANCE
+          - name: EVOLUTION_URL
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: EVOLUTION_URL
+          - name: EVOLUTION_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: core-secrets
+                key: EVOLUTION_TOKEN

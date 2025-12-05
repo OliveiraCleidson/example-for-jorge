@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config
+  labels:
+    app.kubernetes.io/instance: core-config
+    app.kubernetes.io/component: env-vars
+data:
+  PORT: ""
+  RABBITMQ_EXCHANGE: ""
+  RABBITMQ_QUEUE: ""
+  TALENTS_WEB_URL: ""
+  DB_MAX_CONNS: ""
+  KEYCLOAK_GESTOR_CLIENT_ID: ""
+  KEYCLOAK_GESTOR_REALM: ""
+  KEYCLOAK_GESTOR_URL: ""
